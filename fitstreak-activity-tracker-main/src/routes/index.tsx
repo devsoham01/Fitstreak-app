@@ -272,6 +272,10 @@ function Index() {
     }, 350);
   };
   const transitionHue = 210 - (gymProgress / 100) * 185;
+  const navigateToTab = (nextTab: Tab) => {
+    setTab(nextTab);
+    document.getElementById(nextTab)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <>
@@ -323,20 +327,20 @@ function Index() {
           <p className="text-sm text-muted-foreground">Loading…</p>
         ) : (
           <main className="grid flex-1 gap-6 md:grid-cols-2">
-            <div className="block">
+            <div id="dash" className="block scroll-mt-6">
               <Dashboard logs={logs} today={today} goal={goal} onGoal={setGoal} name={userName} />
             </div>
             <div className="space-y-6">
-              <div className="block">
+              <div id="timer" className="block scroll-mt-6">
                 <WorkoutTimer resetToken={timerResetToken} onSaveToLog={fillFromTimer} />
               </div>
-              <section ref={logSectionRef} className="block rounded-3xl border border-border bg-card p-5">
+              <section id="log" ref={logSectionRef} className="block scroll-mt-6 rounded-3xl border border-border bg-card p-5">
                 <h2 className="mb-4 font-display text-xl font-bold">Log activity</h2>
                 {flash && <p role="status" className="mb-3 rounded-xl bg-success/15 px-3 py-2 text-sm font-semibold text-success">{flash}</p>}
                 {timerWarning && <p role="status" className="mb-3 rounded-xl bg-muted px-3 py-2 text-sm font-medium text-muted-foreground">Please complete at least 1 minute to save your activity.</p>}
                 <LogForm key={prefill?.id ?? "new"} today={today} {...(prefill ? { prefill } : {})} onSave={add} />
               </section>
-              <div className="block">
+              <div id="history" className="block scroll-mt-6">
                 <h2 className="mb-3 font-display text-xl font-bold">Saved history</h2>
                 <History
                   logs={logs}
@@ -362,7 +366,7 @@ function Index() {
             ["log", Plus, "Log"],
             ["history", HistoryIcon, "History"],
           ] as const).map(([key, Icon, label]) => (
-            <button key={key} onClick={() => setTab(key)} aria-pressed={tab === key} className={`flex min-h-16 flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold transition ${tab === key ? "text-primary-strong" : "text-muted-foreground"}`}>
+            <button key={key} onClick={() => navigateToTab(key)} aria-pressed={tab === key} className={`flex min-h-16 flex-col items-center justify-center gap-1 py-2 text-[11px] font-semibold transition ${tab === key ? "text-primary-strong" : "text-muted-foreground"}`}>
               <Icon className="size-5" aria-hidden="true" />{label}
             </button>
           ))}
