@@ -36,7 +36,7 @@ Dynamic alerts respond to the user's actual data and dates—for example, remind
 🛠️ Tools and Technologies Used
 
 - ⚡ Prototyping & Initial Build: Lovable
-- 💻 Code Editor & AI Assistance: Visual Studio Code (VS Code) with GitHub Copilot
+- 💻 Code Editor & AI Assistance: Visual Studio Code (VS Code) with GitHub Copilot and Google Gemini
 - 🎨 Frontend & Styling: React, TypeScript, Vite, Tailwind CSS, Lucide Icons, Recharts
 - 🗄️ Storage: Browser localStorage (no external database or API keys)
 - 🚀 Hosting & Version Control: GitHub and Vercel
